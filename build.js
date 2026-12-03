@@ -147,9 +147,9 @@ mkdirSync(OUT, { recursive: true });
 if (existsSync('images')) cpSync('images', `${OUT}/images`, { recursive: true });
 
 write('index.html', page({ path: '/', content:
-  `<div class="prose">${md(SITE.intro)}</div>` +
+  `<div class="prose">${md(SITE.intro)}</div>` + linksLine() +
   (SITE.story ? `\n<hr class="sep">\n<div class="prose story">${md(SITE.story)}</div>` : '') +
-  linksLine() + `\n${SUB}` }));
+  `\n${SUB}` }));
 
 write('writing.html', page({ path: '/writing', title: 'Writing', nav: '/writing', content:
   (POSTS.length
