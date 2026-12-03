@@ -12,8 +12,26 @@
     }
   ],
   "subscribeText": "Subscribe for a new essay in your inbox once a month.",
-  "investingIntro": "I write small checks into early founders and help where I can on go-to-market.",
-  "description": "COO at Bolto, the AI-native payroll and HRIS platform. Writing about building companies.",
+  "investingIntro": "I love angel investing in founders I believe in and advising on sales, operations, and brand. A few recent investments:",
+  "investments": [
+    {
+      "name": "Metal America",
+      "url": "metal-america.com"
+    },
+    {
+      "name": "Toothy AI",
+      "url": "toothy.ai"
+    },
+    {
+      "name": "Scaylor",
+      "url": "scaylor.com"
+    },
+    {
+      "name": "Bolto (invested before I joined)",
+      "url": "bolto.com"
+    }
+  ],
+  "description": "Owen Oktay, COO at Bolto, the AI-native payroll and HRIS platform. ",
   "name": "Owen Oktay",
   "url": "https://owenoktay.com"
 }
