@@ -83,7 +83,8 @@ article blockquote p{margin:0}
 article ul,article ol{margin:0 0 1rem;padding-left:1.1rem}
 article li{margin:0 0 .4rem;line-height:1.5}
 article img{margin:.5rem 0 1rem}
-footer{margin-top:3rem;opacity:.45}`;
+footer{margin-top:3rem;opacity:.45}
+@media(max-width:440px){.wrap{padding-left:20px;padding-right:20px}header{flex-wrap:nowrap;gap:0 .7rem;font-size:15px}header a{white-space:nowrap}.sky{width:40px;height:20px}}`;
 
 const JS = `(()=>{const $=s=>document.querySelector(s);
 const tz=${JSON.stringify(TIME_ZONE)};
