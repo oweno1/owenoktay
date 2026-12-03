@@ -1,0 +1,77 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: Writing
+    type: collection
+    path: content/posts
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: false
+      - name: body
+        label: Essay
+        type: rich-text
+
+  - name: settings
+    label: Home and site
+    type: file
+    path: content/settings.json
+    fields:
+      - name: intro
+        label: Home intro (top of the home page)
+        type: rich-text
+      - name: story
+        label: Home story (below the divider)
+        type: rich-text
+      - name: links
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: subscribeText
+        label: Subscribe box text
+        type: string
+      - name: investingIntro
+        label: Investing page intro
+        type: rich-text
+      - name: investments
+        label: Investments
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: url
+            label: Website (optional)
+            type: string
+      - name: description
+        label: Description for Google and link previews
+        type: text
+      - name: name
+        label: Your name
+        type: string
+      - name: url
+        label: Site address
+        type: string
