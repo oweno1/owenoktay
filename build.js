@@ -17,6 +17,8 @@ const toDate = d => {
   return new Date(Date.UTC(y, m - 1, day, 12));
 };
 const fmt = (d, o) => toDate(d).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+// Accept addresses typed without https:// (e.g. "toothy.ai").
+const href = u => { u = String(u ?? '').trim(); return /^(https?:|mailto:|\/|#)/i.test(u) ? u : 'https://' + u.replace(/^\/+/, ''); };
 const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const POSTS = (existsSync('content/posts') ? readdirSync('content/posts') : [])
@@ -105,7 +107,7 @@ const SKY = `<span class="skyw" tabindex="0" aria-describedby="skyt"><svg class=
 
 const SUB = `<div class="sub"><p>${esc(SITE.subscribeText || 'Subscribe for new essays in your inbox.')}</p><form data-sub><label for="email" class="sr">Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="email"><button type="submit">Subscribe</button></form><div class="msg" aria-live="polite"></div></div>`;
 
-const linksLine = () => `<div class="links small">${(SITE.links || []).filter(l => l && l.url).map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('<span>/</span>')}</div>`;
+const linksLine = () => `<div class="links small">${(SITE.links || []).filter(l => l && l.url).map(l => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join('<span>/</span>')}</div>`;
 
 const page = ({ path, title, desc = SITE.description, nav, content, type = 'website' }) => {
   const full = title ? `${title} — ${SITE.name}` : SITE.name;
@@ -174,7 +176,7 @@ for (const p of POSTS) {
 const inv = (SITE.investments || []).filter(c => c && c.name);
 write('investing.html', page({ path: '/investing', title: 'Investing', nav: '/investing', content:
   `<div class="prose">${md(SITE.investingIntro)}</div>` +
-  (inv.length ? `<ul class="list">${inv.map(c => `<li>${c.url ? `<a href="${esc(c.url)}">${esc(c.name)}</a>` : `<span class="ink">${esc(c.name)}</span>`}</li>`).join('')}</ul>` : '') }));
+  (inv.length ? `<ul class="list">${inv.map(c => `<li>${c.url ? `<a href="${esc(href(c.url))}">${esc(c.name)}</a>` : `<span class="ink">${esc(c.name)}</span>`}</li>`).join('')}</ul>` : '') }));
 
 write('contact.html', page({ path: '/contact', title: 'Contact', nav: '/contact', content:
   SITE.contact ? `<div class="prose">${md(SITE.contact)}</div>` : linksLine() }));
