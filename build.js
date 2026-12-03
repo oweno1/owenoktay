@@ -140,7 +140,12 @@ ${content}
 </html>`;
 };
 
-const write = (file, html) => { const f = `${OUT}/${file}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
+// Links to other sites open in a new tab.
+const externalTabs = html => html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (m, pre, href, post) => {
+  if (/target=/.test(pre + post) || /^https?:\/\/(www\.)?owenoktay\.com/.test(href)) return m;
+  return `<a ${pre}href="${href}"${post} target="_blank" rel="noopener noreferrer">`;
+});
+const write = (file, html) => { const f = `${OUT}/${file}`; mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, file.endsWith('.html') ? externalTabs(html) : html); };
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
