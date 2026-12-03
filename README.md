@@ -11,4 +11,4 @@ Every save is a commit, and Vercel redeploys the site automatically.
 - `api/subscribe.js`: newsletter signup (Buttondown)
 - `.pages.yml`: what the editor shows
 
-Deploys automatically from the main branch on Vercel.
+Every push to main deploys to owenoktay.com automatically.
