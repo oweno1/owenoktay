@@ -8,7 +8,6 @@ import { marked } from 'marked';
 const OUT = 'public';
 const TIME_ZONE = 'America/Los_Angeles';
 const SITE = JSON.parse(readFileSync('content/settings.json', 'utf8'));
-SITE.email = process.env.CONTACT_EMAIL || '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md = s => marked.parse(String(s ?? ''));
@@ -169,7 +168,7 @@ write('investing.html', page({ path: '/investing', title: 'Investing', nav: '/in
   (inv.length ? `<ul class="list">${inv.map(c => `<li>${c.url ? `<a href="${esc(c.url)}">${esc(c.name)}</a>` : `<span class="ink">${esc(c.name)}</span>`}</li>`).join('')}</ul>` : '') }));
 
 write('contact.html', page({ path: '/contact', title: 'Contact', nav: '/contact', content:
-  (SITE.email ? `<p>Email me at <a class="ink" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>` : `<p>The best way to reach me is a message on one of these.</p>`) + linksLine() }));
+  SITE.contact ? `<div class="prose">${md(SITE.contact)}</div>` : linksLine() }));
 
 write('404.html', page({ path: '/404', title: 'Not found', content: `<p>Nothing here. <a class="ink" href="/">Go home</a>.</p>` }));
 

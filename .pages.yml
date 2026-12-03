@@ -50,6 +50,9 @@ content:
             type: string
           - name: url
             type: string
+      - name: contact
+        label: Contact page
+        type: rich-text
       - name: subscribeText
         label: Subscribe box text
         type: string
