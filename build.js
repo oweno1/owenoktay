@@ -38,7 +38,10 @@ img{max-width:100%;height:auto}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 1rem}
 header a{color:var(--text);transition:color .2s}
 header a:hover,header a[aria-current=page],header .name{color:var(--ink)}
-.sky{margin-left:auto;width:44px;height:22px;overflow:visible}
+.skyw{margin-left:auto;position:relative;display:inline-flex;flex:none;padding:6px 0;cursor:default;outline:0;-webkit-tap-highlight-color:transparent}
+.sky{flex:none;width:44px;height:22px;overflow:visible}
+.tip{position:absolute;right:0;top:100%;white-space:nowrap;font:12px/1 "Geist Mono",ui-monospace,Menlo,monospace;background:var(--ink);color:var(--bg);padding:6px 8px;opacity:0;pointer-events:none;transition:opacity .08s}
+.skyw:hover .tip,.skyw:focus .tip{opacity:1}
 .sky .arc{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:1.5 2.5}
 .sky .hz{stroke:var(--ink);stroke-width:1;opacity:.5}
 .sky .hz.w{opacity:.22}
@@ -88,7 +91,7 @@ const sky=()=>{const n=new Date(),p=new Intl.DateTimeFormat('en-US',{hour:'numer
 const h=+p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60,day=h>=6.5&&h<18.5,f=day?(h-6.5)/12:((h-18.5+24)%24)/12;
 const a=Math.PI*(1-f),x=22+19*Math.cos(a),y=18-15*Math.sin(a);
 $('#body').innerHTML=day?'<circle class="sun" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.6"/>':'<path class="moon" d="M'+(x+1).toFixed(1)+' '+(y-3).toFixed(1)+' a3 3 0 1 0 0 6 a2.2 3 0 1 1 0 -6z"/>';
-$('#skyt').textContent='San Francisco, '+n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz});};
+$('#skyt').textContent='San Francisco \u00b7 '+n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz});};
 sky();setInterval(sky,60000);
 const v=$('#views');if(v)fetch('/api/views?page='+encodeURIComponent(location.pathname),{method:'POST'}).then(r=>r.json()).then(d=>{if(d.views)v.textContent=d.views.toLocaleString('en-US')+(d.views===1?' view':' views')}).catch(()=>{});
 document.querySelectorAll('form[data-sub]').forEach(f=>{const i=f.querySelector('input'),b=f.querySelector('button'),m=f.nextElementSibling;
@@ -97,7 +100,7 @@ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){m.textContent='That email does
 b.disabled=true;try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json().catch(()=>({}));
 m.textContent=r.ok?'Thanks. Check your inbox to confirm.':(d.error||'Something went wrong. Try again.');if(r.ok)i.value=''}catch{m.textContent='Something went wrong. Try again.'}b.disabled=false})});})();`;
 
-const SKY = `<svg class="sky" viewBox="0 0 44 22" role="img"><title id="skyt">San Francisco</title><path d="M3 18 A19 15 0 0 1 41 18" class="arc"/><line x1="0" y1="18.5" x2="44" y2="18.5" class="hz"/><line x1="8" y1="21" x2="16" y2="21" class="hz w"/><line x1="24" y1="21" x2="36" y2="21" class="hz w"/><g id="body"></g></svg>`;
+const SKY = `<span class="skyw" tabindex="0" aria-describedby="skyt"><svg class="sky" viewBox="0 0 44 22" aria-hidden="true"><path d="M3 18 A19 15 0 0 1 41 18" class="arc"/><line x1="0" y1="18.5" x2="44" y2="18.5" class="hz"/><line x1="8" y1="21" x2="16" y2="21" class="hz w"/><line x1="24" y1="21" x2="36" y2="21" class="hz w"/><g id="body"></g></svg><span class="tip" id="skyt" role="tooltip">San Francisco</span></span>`;
 
 const SUB = `<div class="sub"><p>${esc(SITE.subscribeText || 'Subscribe for new essays in your inbox.')}</p><form data-sub><label for="email" class="sr">Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="email"><button type="submit">Subscribe</button></form><div class="msg" aria-live="polite"></div></div>`;
 
